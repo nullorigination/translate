@@ -1,0 +1,68 @@
+# $translate
+
+Turn a rough idea into a prompt you can reuse.
+
+> $translate dev — checkout freezes on mobile. Find out why. Don't touch payments.
+
+Example response
+
+> Investigate the mobile checkout freeze without changing payment code. Identify the smallest reproducible case, separate observations from likely causes and suggest a regression check. Report any gaps in what you could verify.
+
+Your current model writes the prompt. Choose **one** integration. The skill is simplest if your client supports it. The MCP server lets other local clients request the same instructions. Neither path needs a separate model key.
+
+## Install the skill
+
+After downloading and extracting this repository, run these commands from the folder containing this README on macOS or Linux. The copy stops if a skill named translate already exists.
+
+~~~sh
+mkdir -p "$HOME/.agents/skills"
+test ! -e "$HOME/.agents/skills/translate" && cp -R skills/translate "$HOME/.agents/skills/"
+~~~
+
+In Codex, use the skill selector or type `$translate` followed by your request. If you use another skill-aware client, use its skill directory and invocation syntax. For a GitHub skill installer, select the repository subdirectory [skills/translate](skills/translate/SKILL.md).
+
+- `$translate vocals — make my last line hit harder without singing louder`
+- `$translate closer + email — buyer wants proof. Keep it under 70 words. No invented numbers.`
+- `$translate help me choose a location for my short film`
+
+## Connect through local MCP
+
+Use Python 3.11 or 3.12. Keep the extracted folder in a permanent location. From this directory on macOS or Linux run
+
+~~~sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python test_server.py
+~~~
+
+For Codex CLI, register the server and check its configuration.
+
+~~~sh
+codex mcp add translate -- "$PWD/.venv/bin/python" -I -B "$PWD/server.py"
+codex mcp get translate
+~~~
+
+For clients that use mcpServers JSON, merge this entry into the existing configuration and replace both paths. On Windows use the virtual environment's Scripts/python.exe.
+
+~~~json
+{
+  "mcpServers": {
+    "translate": {
+      "command": "/absolute/path/to/translate/.venv/bin/python",
+      "args": ["-I", "-B", "/absolute/path/to/translate/server.py"]
+    }
+  }
+}
+~~~
+
+Select the **translate** prompt in clients with a prompt picker. Supply **idea** and, optionally, **focus** and **constraints**. If your client only exposes tools, ask it to “Use prepare_translation to rewrite my idea into a prompt. Return the finished prompt only. My idea is …”
+
+The server returns a structured brief for the host model to apply. A raw MCP inspector shows that brief. It does not generate a completion itself. A GitHub URL is a source location, not a hosted MCP endpoint. This package uses local stdio and does not support remote-only connectors.
+
+## Verification and privacy
+
+For the simplest setup use the skill alone. It contains instructions only. Keep MCP local and only install code you trust. Run in a dedicated environment without secrets. Review each output before using it in a client that can take actions. The server limits idea, focus and constraints to 16,000, 256 and 4,000 characters respectively after parsing.
+
+[Protocol test](test_server.py) checks discovery, requests, input handling and consistency between both interfaces. [Quality check](TEST.md) compares model outputs on actual tasks. Model behavior varies. Review prompts before running them.
+
+The server reads the bundled skill and passes requests through stdio. It has no application database or external model calls. Your AI client may transmit inputs to its provider. Use redacted examples.
