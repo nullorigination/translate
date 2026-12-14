@@ -1,0 +1,5 @@
+interface:
+  display_name: Translate
+  short_description: Turn rough ideas into expert prompts for any field
+  default_prompt: Use $translate to turn my idea into a copy-ready prompt tailored
+    to the task.
