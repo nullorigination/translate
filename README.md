@@ -1,14 +1,36 @@
-# $translate
+<div align="center">
 
-Turn a rough idea into a prompt you can reuse.
+<h1><a href="https://github.com/nullorigination/translate">$translate</a></h1>
+
+### Turn rough thoughts into prompts you can reuse.
+
+Describe the idea in your own words. Your AI fills in the questions an expert would ask.
+
+<p>
+  <a href="#install-the-skill"><img alt="Agent Skill" src="https://img.shields.io/badge/Agent-Skill-2364CF?style=flat-square"></a>
+  <a href="#connect-through-local-mcp"><img alt="MCP local stdio" src="https://img.shields.io/badge/MCP-local%20stdio-087F70?style=flat-square"></a>
+  <a href="requirements.txt"><img alt="Python 3.11 or 3.12 for MCP" src="https://img.shields.io/badge/Python-3.11%20%7C%203.12-7954BF?style=flat-square"></a>
+</p>
+
+**[See an example](#example)** &nbsp; · &nbsp; **[Install the skill](#install-the-skill)** &nbsp; · &nbsp; **[Connect MCP](#connect-through-local-mcp)** &nbsp; · &nbsp; **[Run the tests](#verification-and-privacy)**
+
+**[Jayden Leger](https://www.linkedin.com/in/jayden-leger-a4457a277/)** &nbsp; · &nbsp; Founder &amp; CEO
+
+</div>
+
+---
+
+## Example
+
+**What you type**
 
 > $translate dev — checkout freezes on mobile. Find out why. Don't touch payments.
 
-Example response
+**What you get**
 
 > Investigate the mobile checkout freeze without changing payment code. Identify the smallest reproducible case, separate observations from likely causes and suggest a regression check. Report any gaps in what you could verify.
 
-Your current model writes the prompt. Choose **one** integration. The skill is simplest if your client supports it. The MCP server lets other local clients request the same instructions. Neither path needs a separate model key.
+Use the skill if your client supports it, or connect the local MCP server. Both use your existing model to write the prompt. Neither requires a separate API key.
 
 ## Install the skill
 
