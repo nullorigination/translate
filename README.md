@@ -22,6 +22,18 @@ Describe the idea in your own words. Your AI fills in the questions an expert wo
 
 ## Example
 
+**V2** checks whether your request makes sense before rewriting it. Clear prompts can pass through unchanged. Missing details only trigger a question when they would change the work.
+
+> $translate Signups rose after we changed the homepage. Prove the redesign caused it.
+
+**Example rewrite**
+
+> Assess whether the homepage change explains the increase in signups. Compare similar periods, account for changes in traffic sources and state what evidence would change the conclusion.
+
+[Compare raw requests, V1 and V2 on 100 cases](TEST.md#v2-comparison) · [Read the decision rules](skills/translate/SKILL.md)
+
+### Engineering example
+
 **What you type**
 
 > $translate dev — checkout freezes on mobile. Find out why. Don't touch payments.
