@@ -1,4 +1,17 @@
-# Is the extra step worth it?
+# Testing Translate
+
+## Local checks
+
+Run these commands from the root after installing the MCP dependencies.
+
+```sh
+.venv/bin/python -I -B test_server.py
+.venv/bin/python -B -m unittest test_benchmark
+```
+
+The protocol test checks server discovery, read-only annotations, input limits, request isolation and matching briefs. It does not check model behavior. The scoring tests use synthetic fixtures.
+
+## Is the extra step worth it?
 
 Pick three anonymized requests your team actually handles. For a quick first pass, use these examples.
 

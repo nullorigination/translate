@@ -1,11 +1,18 @@
+# Python
 .venv/
 __pycache__/
-*.pyc
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+
+# Local configuration and session data
 .env*
 *.pem
 *.key
 *.log
 .DS_Store
+
+# Evaluation sheets may contain user prompts
 operator.csv
 review.csv
 key.csv
