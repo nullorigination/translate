@@ -6,10 +6,10 @@ Run these commands from the root after installing the MCP dependencies.
 
 ```sh
 .venv/bin/python -I -B test_server.py
-.venv/bin/python -B -m unittest test_benchmark
+.venv/bin/python -B -m unittest test_benchmark test_security
 ```
 
-The protocol test checks server discovery, read-only annotations, input limits, request isolation and matching briefs. It does not check model behavior. The scoring tests use synthetic fixtures.
+The security tests check frame limits, credential rejection, error privacy and skill file handling. The protocol test checks server discovery, read-only annotations, input limits, request isolation and matching briefs. It does not check model behavior. The scoring tests use synthetic fixtures.
 
 ## Is the extra step worth it?
 

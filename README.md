@@ -52,7 +52,7 @@ Use Python 3.11 or 3.12. From the project root, run
 
 ```sh
 python3 -m venv .venv
-.venv/bin/python -m pip install --require-hashes -r requirements.txt
+.venv/bin/python -m pip install --only-binary=:all: --require-hashes -r requirements.txt
 .venv/bin/python -I -B test_server.py
 ```
 
@@ -89,6 +89,6 @@ Choose `translate` in the prompt picker. Supply `idea`, optionally adding `focus
 
 ## Privacy
 
-The local server reads the bundled skill and returns the supplied text to your client. It opens no listening port and makes no model calls. Your client may log requests or send them to a provider. Remove secrets before pasting. Review prompts before using them in a session with tools.
+The local server reads the bundled skill and returns the supplied text to your client. It opens no listening port and makes no model calls. Your client may log requests or send them to a provider. Remove secrets before pasting. The MCP server rejects some recognizable credentials. The standalone skill has no local filter. Use a chat with tools disabled and review the rewrite before running it.
 
 [Security and updates](SECURITY.md) · [Testing guide](TEST.md)
